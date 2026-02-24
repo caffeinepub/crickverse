@@ -2,218 +2,11 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-implement-a-live-match-scores-screen-that-displays-real-time-simulated-polled-score-updates-including-runs-wickets-overs-bowled-current-run-rate-and-required-run-rate-for-each-active-match-show-batting-and-bowling-figures-for-the-current-innings",
-      "featureTitle": "Implement a Live Match Scores screen that displays real-time (simulated/polled) score updates including runs, wickets, overs bowled, current run rate, and required run rate for each active match. Show batting and bowling figures for the current innings.",
-      "files": [
-        "frontend/src/components/LiveMatchScores.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-1"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-a-match-schedule-screen-listing-upcoming-and-past-matches-filterable-by-format-t20-odi-test-each-match-entry-shows-teams-venue-date-time-and-match-status",
-      "featureTitle": "Implement a Match Schedule screen listing upcoming and past matches, filterable by format (T20, ODI, Test). Each match entry shows teams, venue, date/time, and match status.",
-      "files": [
-        "frontend/src/components/MatchSchedule.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-2"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-player-profile-pages-with-cricket-statistics-including-total-runs-wickets-taken-batting-average-strike-rate-economy-rate-and-icc-ranking-include-a-profile-photo-placeholder-player-name-nationality-and-playing-role",
-      "featureTitle": "Implement Player Profile pages with cricket statistics including total runs, wickets taken, batting average, strike rate, economy rate, and ICC ranking. Include a profile photo placeholder, player name, nationality, and playing role.",
-      "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/pages/PlayerProfile.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-3"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-a-team-rankings-screen-showing-icc-rankings-for-test-odi-and-t20i-formats-for-both-teams-and-players-batsmen-and-bowlers-rankings-should-display-rank-number-team-player-name-rating-and-points",
-      "featureTitle": "Implement a Team Rankings screen showing ICC rankings for Test, ODI, and T20I formats for both teams and players (batsmen and bowlers). Rankings should display rank number, team/player name, rating, and points.",
-      "files": [
-        "frontend/src/components/TeamRankings.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-4"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-a-match-highlights-section-that-displays-video-highlight-cards-with-thumbnail-match-title-duration-and-a-description-of-key-moments-e-g-top-performances-turning-points-tapping-a-card-opens-a-video-player-or-links-to-the-highlight",
-      "featureTitle": "Implement a Match Highlights section that displays video highlight cards with thumbnail, match title, duration, and a description of key moments (e.g. top performances, turning points). Tapping a card opens a video player or links to the highlight.",
-      "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/components/MatchHighlights.tsx",
-        "frontend/src/pages/HighlightDetail.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-5"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-a-fantasy-team-builder-where-authenticated-users-can-select-up-to-11-players-to-form-their-playing-xi-assign-a-captain-and-vice-captain-and-track-fantasy-points-accumulated-based-on-simulated-match-performance-data",
-      "featureTitle": "Implement a Fantasy Team Builder where authenticated users can select up to 11 players to form their playing XI, assign a captain and vice-captain, and track fantasy points accumulated based on simulated match performance data.",
-      "files": [
-        "frontend/src/components/PlayerSelector.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-6"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-a-cricket-news-section-that-displays-a-feed-of-latest-cricket-news-articles-and-trending-stories-each-article-card-shows-headline-source-publication-time-and-thumbnail-tapping-opens-the-full-article-detail-view",
-      "featureTitle": "Implement a Cricket News section that displays a feed of latest cricket news articles and trending stories. Each article card shows headline, source, publication time, and thumbnail. Tapping opens the full article detail view.",
-      "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/components/NewsFeed.tsx",
-        "frontend/src/pages/NewsArticleDetail.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-7"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-in-app-notification-banners-and-a-notifications-log-for-match-events-wicket-fallen-player-milestone-50-100-runs-5-wicket-haul-and-match-start-notifications-are-stored-in-the-backend-and-displayed-within-the-app-s-notification-inbox",
-      "featureTitle": "Implement in-app notification banners and a notifications log for match events: wicket fallen, player milestone (50, 100 runs, 5-wicket haul), and match start. Notifications are stored in the backend and displayed within the app's notification inbox.",
-      "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/components/NotificationBell.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-8"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-a-bottom-navigation-bar-with-five-tabs-home-matches-fantasy-news-and-profile-the-home-tab-shows-a-dashboard-with-live-match-summaries-top-news-and-rankings-highlights",
-      "featureTitle": "Implement a bottom navigation bar with five tabs: Home, Matches, Fantasy, News, and Profile. The Home tab shows a dashboard with live match summaries, top news, and rankings highlights.",
-      "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/components/BottomNav.tsx",
-        "frontend/src/pages/Fantasy.tsx",
-        "frontend/src/pages/Home.tsx",
-        "frontend/src/pages/Matches.tsx",
-        "frontend/src/pages/News.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-9"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-dark-mode-and-light-mode-support-with-a-toggle-in-the-profile-settings-screen-the-app-should-default-to-the-user-s-system-preference-and-persist-their-choice",
-      "featureTitle": "Implement dark mode and light mode support with a toggle in the Profile/Settings screen. The app should default to the user's system preference and persist their choice.",
-      "files": [
-        "frontend/src/components/ThemeToggle.tsx",
-        "frontend/src/index.css",
-        "frontend/tailwind.config.js"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-10"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-implement-loading-skeleton-screens-for-all-data-fetching-views-match-list-player-profiles-news-feed-rankings-and-smooth-entry-animations-for-cards-and-list-items",
-      "featureTitle": "Implement loading skeleton screens for all data-fetching views (match list, player profiles, news feed, rankings) and smooth entry animations for cards and list items.",
+      "featureId": "feature-fix-the-livematchscores-component-so-that-live-score-data-is-correctly-fetched-from-the-backend-and-rendered-on-screen-ensure-the-polling-refresh-mechanism-is-active-the-data-pipeline-from-backend-actor-to-frontend-query-hook-works-end-to-end-and-scores-runs-wickets-overs-crr-rrr-are-always-visible-using-mock-data-as-fallback-only-when-the-backend-returns-an-empty-array",
+      "featureTitle": "Fix the LiveMatchScores component so that live score data is correctly fetched from the backend and rendered on screen. Ensure the polling/refresh mechanism is active, the data pipeline from backend actor to frontend query hook works end-to-end, and scores (runs, wickets, overs, CRR, RRR) are always visible — using mock data as fallback only when the backend returns an empty array.",
       "files": [
         "frontend/src/components/LiveMatchScores.tsx",
-        "frontend/src/components/NewsFeed.tsx",
-        "frontend/src/components/SkeletonCard.tsx",
-        "frontend/src/components/TeamRankings.tsx",
-        "frontend/src/index.css",
-        "frontend/src/pages/PlayerProfile.tsx"
+        "frontend/src/hooks/useQueries.ts"
       ],
       "components": [
         "authorization@4.0.0",
@@ -224,16 +17,16 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-11"
+        "REQ-14"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-implement-a-profile-screen-where-users-can-view-their-profile-display-name-avatar-manage-fantasy-teams-view-their-notification-preferences-and-access-app-settings-including-theme-toggle",
-      "featureTitle": "Implement a Profile screen where users can view their profile (display name, avatar), manage fantasy teams, view their notification preferences, and access app settings including theme toggle.",
+      "featureId": "feature-fix-the-score-card-scorecard-display-so-that-batting-and-bowling-figures-for-the-current-innings-are-rendered-correctly-within-each-live-match-score-card-each-card-must-show-the-current-batsmen-name-runs-balls-strike-rate-and-current-bowler-name-overs-runs-conceded-wickets-economy-from-either-backend-data-or-mock-data-fallback",
+      "featureTitle": "Fix the score card (scorecard) display so that batting and bowling figures for the current innings are rendered correctly within each live match score card. Each card must show the current batsmen (name, runs, balls, strike rate) and current bowler (name, overs, runs conceded, wickets, economy) from either backend data or mock data fallback.",
       "files": [
-        "frontend/src/components/ProfileSetup.tsx",
-        "frontend/src/pages/Profile.tsx"
+        "frontend/src/components/LiveMatchScores.tsx",
+        "frontend/src/lib/mockData.ts"
       ],
       "components": [
         "authorization@4.0.0",
@@ -244,30 +37,7 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-12"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-apply-a-cricket-themed-visual-design-system-using-a-dark-green-deep-navy-blue-and-white-cream-color-palette-with-a-stadium-inspired-aesthetic-use-modern-typography-consistent-card-based-layouts-and-the-generated-stadium-background-image-as-a-hero-header-asset",
-      "featureTitle": "Apply a cricket-themed visual design system using a dark green, deep navy blue, and white/cream color palette with a stadium-inspired aesthetic. Use modern typography, consistent card-based layouts, and the generated stadium background image as a hero/header asset.",
-      "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/components/Layout.tsx",
-        "frontend/src/index.css",
-        "frontend/src/pages/Home.tsx",
-        "frontend/tailwind.config.js"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-13"
+        "REQ-15"
       ],
       "confidence": "high"
     }

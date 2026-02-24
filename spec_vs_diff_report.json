@@ -1,133 +1,27 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-24T19:25:10.095Z",
-  "summary": "The diff implements a comprehensive CrickVerse cricket app with React/TypeScript frontend and Motoko backend covering most of the 13 requirements. The majority of features are present including live scores, match schedule, highlights, news feed, notifications, bottom nav, dark/light mode, skeleton screens, fantasy team builder, team rankings, player profiles, and the visual design system. However, several specific acceptance criteria details are missing or only partially implemented based on the available diff evidence.",
-  "missing_requirements": [
-    {
-      "id": "REQ-1",
-      "requirement": "Strike rate for the current batsman must be visible on live match cards",
-      "reason": "The LiveMatchScores.tsx component displays runs/wickets/overs, CRR, and RRR, but there is no mention of current batsman strike rate being displayed. The mock data structure MatchScore in backend/main.mo and mockData.ts does not include a batsman strike rate field.",
-      "evidence": [
-        "frontend/src/components/LiveMatchScores.tsx",
-        "frontend/src/lib/mockData.ts",
-        "backend/main.mo"
-      ]
-    },
-    {
-      "id": "REQ-1",
-      "requirement": "Batting and bowling figures for the current innings should be shown on live match cards",
-      "reason": "The MatchScore type and LiveMatchScores component do not include individual batting or bowling figures such as bowler name/figures or batsman name/runs. Only aggregate team score is shown.",
-      "evidence": [
-        "frontend/src/components/LiveMatchScores.tsx",
-        "backend/main.mo"
-      ]
-    },
-    {
-      "id": "REQ-2",
-      "requirement": "Past matches must show final result/score summary",
-      "reason": "The MatchSchedule type and MOCK_SCHEDULES do not include a result or final score summary field. The MatchSchedule component shows status badges but completed matches have no score or result field to display.",
-      "evidence": [
-        "frontend/src/components/MatchSchedule.tsx",
-        "frontend/src/lib/mockData.ts",
-        "backend/main.mo"
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "requirement": "Players tab showing Batting and Bowling sub-tabs with ranked player list in the Rankings screen",
-      "reason": "The TeamRankings component only shows team rankings with Test/ODI/T20I tabs. There is no Players tab with Batting and Bowling sub-tabs for individual player ICC rankings. The backend TeamRanking type only covers teams.",
-      "evidence": [
-        "frontend/src/components/TeamRankings.tsx",
-        "backend/main.mo"
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "requirement": "Cards are grouped by recent matches in the highlights section",
-      "reason": "The MatchHighlights component renders a flat grid of highlight cards without any grouping by match.",
-      "evidence": [
-        "frontend/src/components/MatchHighlights.tsx"
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "requirement": "Team composition validation must enforce role balance such as at least 1 WK and minimum batsmen/bowlers",
-      "reason": "The PlayerSelector shows role filtering and selection up to 11 players, but no evidence in the diff of validation logic that enforces minimum role counts before saving the team.",
-      "evidence": [
-        "frontend/src/components/PlayerSelector.tsx"
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "requirement": "New notifications must trigger a visible banner/toast within the app",
-      "reason": "The diff includes a Toaster component in App.tsx and a NotificationBell inbox, but there is no evidence of toast or banner being triggered for new match events such as wickets, milestones, or match start in the notification flow.",
-      "evidence": [
-        "frontend/src/App.tsx",
-        "frontend/src/components/NotificationBell.tsx"
-      ]
-    },
-    {
-      "id": "REQ-12",
-      "requirement": "Notification preferences can be viewed with on/off toggles per event type from the Profile screen",
-      "reason": "No notification preferences component or settings section showing per-event-type notification toggles was found in the diff. The Profile page and ProfileSetup component do not include this feature.",
-      "evidence": [
-        "frontend/src/components/ProfileSetup.tsx"
-      ]
-    }
-  ],
+  "generatedAt": "2026-02-24T19:46:27.956Z",
+  "summary": "The diff implements fixes for both REQ-14 (LiveMatchScores polling, mock fallback, LIVE badge, score display) and REQ-15 (scorecard with batsmen/bowler rows, light/dark theme). The implementation appears comprehensive, covering backend MatchScore type with batsmen/bowlers arrays, frontend LiveMatchScores component with BatsmanRow/BowlerRow components, polling at 20s intervals, mock data fallback, and LIVE pulse badge. No significant missing requirements detected. One hallucinated feature identified: a backend migration module not requested in the build request.",
+  "missing_requirements": [],
   "hallucinated_features": [
     {
-      "description": "Admin token initialization via URL secret parameter for access control",
-      "reason": "The useActor hook calls _initializeAccessControlWithSecret with an admin token read from URL params. This access control admin token flow was not mentioned in the build request requirements.",
+      "description": "A backend migration module (backend/migration.mo) was added that handles schema migration from OldActor to NewActor, converting old MatchScore records without batsmen/bowlers to the new format.",
+      "reason": "The build request did not request any data migration infrastructure. The requirements only asked for fixing the live score display and scorecard rendering. A migration module was not mentioned anywhere in the requirements or constraints.",
       "evidence": [
-        "frontend/src/hooks/useActor.ts"
-      ]
-    },
-    {
-      "description": "ProfileSetup onboarding dialog with mandatory favorite team selection on first launch",
-      "reason": "The build request requires a Profile screen with display name and avatar but does not specify a mandatory blocking onboarding dialog with a favorite team selector. The ProfileSetup component implements this as a required first-time setup modal.",
-      "evidence": [
-        "frontend/src/components/ProfileSetup.tsx"
+        "backend/migration.mo"
       ]
     }
   ],
-  "confidence": 0.72,
+  "confidence": 0.82,
   "changed_files": [
-    "all_files_summary.json",
     "backend/main.mo",
+    "backend/migration.mo",
     "frontend-file-summaries.txt",
-    "frontend/index.css",
-    "frontend/index.html",
-    "frontend/src/App.tsx",
-    "frontend/src/components/BottomNav.tsx",
-    "frontend/src/components/Layout.tsx",
     "frontend/src/components/LiveMatchScores.tsx",
-    "frontend/src/components/MatchHighlights.tsx",
-    "frontend/src/components/MatchSchedule.tsx",
-    "frontend/src/components/NewsFeed.tsx",
-    "frontend/src/components/NotificationBell.tsx",
-    "frontend/src/components/PlayerSelector.tsx",
-    "frontend/src/components/ProfileSetup.tsx",
-    "frontend/src/components/SkeletonCard.tsx",
-    "frontend/src/components/TeamRankings.tsx",
-    "frontend/src/components/ThemeToggle.tsx",
-    "frontend/src/hooks/useActor.ts",
-    "frontend/src/hooks/useInternetIdentity.ts",
     "frontend/src/hooks/useQueries.ts",
-    "frontend/src/index.css",
     "frontend/src/lib/mockData.ts",
-    "frontend/src/main.tsx",
-    "frontend/src/pages/Fantasy.tsx",
-    "frontend/src/pages/HighlightDetail.tsx",
-    "frontend/src/pages/Home.tsx",
-    "frontend/src/pages/Matches.tsx",
-    "frontend/src/pages/News.tsx",
-    "frontend/src/pages/NewsArticleDetail.tsx",
     "frontend/src/pages/PlayerProfile.tsx",
-    "frontend/src/pages/Profile.tsx",
-    "frontend/src/utils/urlParams.ts",
-    "frontend/tailwind.config.js",
     "project_state.json"
   ]
 }

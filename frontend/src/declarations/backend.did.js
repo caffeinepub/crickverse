@@ -42,13 +42,26 @@ export const UserProfile = IDL.Record({
   'favoriteTeam' : IDL.Text,
   'avatar' : IDL.Text,
 });
+export const PlayerScore = IDL.Record({
+  'economy' : IDL.Float64,
+  'overs' : IDL.Float64,
+  'name' : IDL.Text,
+  'runs' : IDL.Nat,
+  'wickets' : IDL.Nat,
+  'strikeRate' : IDL.Float64,
+  'balls' : IDL.Nat,
+  'runsConceded' : IDL.Nat,
+});
 export const MatchScore = IDL.Record({
+  'id' : IDL.Text,
+  'bowlers' : IDL.Vec(PlayerScore),
   'overs' : IDL.Float64,
   'battingTeam' : IDL.Text,
   'runs' : IDL.Nat,
   'bowlingTeam' : IDL.Text,
   'wickets' : IDL.Nat,
   'requiredRunRate' : IDL.Float64,
+  'batsmen' : IDL.Vec(PlayerScore),
   'currentRunRate' : IDL.Float64,
 });
 export const FantasyTeam = IDL.Record({
@@ -71,7 +84,7 @@ export const PlayerStats = IDL.Record({
   'economyRate' : IDL.Float64,
   'battingAverage' : IDL.Float64,
 });
-export const PlayerProfile = IDL.Record({
+export const Player = IDL.Record({
   'name' : IDL.Text,
   'role' : IDL.Text,
   'nationality' : IDL.Text,
@@ -111,7 +124,7 @@ export const idlService = IDL.Service({
   'getNewsArticle' : IDL.Func([IDL.Nat], [IDL.Opt(NewsArticle)], ['query']),
   'getNewsArticles' : IDL.Func([], [IDL.Vec(NewsArticle)], ['query']),
   'getNotifications' : IDL.Func([], [IDL.Vec(Notification)], ['query']),
-  'getPlayerStats' : IDL.Func([IDL.Text], [IDL.Opt(PlayerProfile)], ['query']),
+  'getPlayerStats' : IDL.Func([IDL.Text], [IDL.Opt(Player)], ['query']),
   'getTeamRankings' : IDL.Func([], [IDL.Vec(TeamRanking)], ['query']),
   'getUserProfile' : IDL.Func(
       [IDL.Principal],
@@ -124,7 +137,7 @@ export const idlService = IDL.Service({
   'updateFantasyPoints' : IDL.Func([IDL.Principal, IDL.Nat], [], []),
   'updateMatchScore' : IDL.Func([IDL.Text, MatchScore], [], []),
   'upsertMatchSchedule' : IDL.Func([IDL.Text, MatchSchedule], [], []),
-  'upsertPlayerProfile' : IDL.Func([IDL.Text, PlayerProfile], [], []),
+  'upsertPlayer' : IDL.Func([IDL.Text, Player], [], []),
   'upsertTeamRanking' : IDL.Func([IDL.Nat, TeamRanking], [], []),
 });
 
@@ -165,13 +178,26 @@ export const idlFactory = ({ IDL }) => {
     'favoriteTeam' : IDL.Text,
     'avatar' : IDL.Text,
   });
+  const PlayerScore = IDL.Record({
+    'economy' : IDL.Float64,
+    'overs' : IDL.Float64,
+    'name' : IDL.Text,
+    'runs' : IDL.Nat,
+    'wickets' : IDL.Nat,
+    'strikeRate' : IDL.Float64,
+    'balls' : IDL.Nat,
+    'runsConceded' : IDL.Nat,
+  });
   const MatchScore = IDL.Record({
+    'id' : IDL.Text,
+    'bowlers' : IDL.Vec(PlayerScore),
     'overs' : IDL.Float64,
     'battingTeam' : IDL.Text,
     'runs' : IDL.Nat,
     'bowlingTeam' : IDL.Text,
     'wickets' : IDL.Nat,
     'requiredRunRate' : IDL.Float64,
+    'batsmen' : IDL.Vec(PlayerScore),
     'currentRunRate' : IDL.Float64,
   });
   const FantasyTeam = IDL.Record({
@@ -194,7 +220,7 @@ export const idlFactory = ({ IDL }) => {
     'economyRate' : IDL.Float64,
     'battingAverage' : IDL.Float64,
   });
-  const PlayerProfile = IDL.Record({
+  const Player = IDL.Record({
     'name' : IDL.Text,
     'role' : IDL.Text,
     'nationality' : IDL.Text,
@@ -234,11 +260,7 @@ export const idlFactory = ({ IDL }) => {
     'getNewsArticle' : IDL.Func([IDL.Nat], [IDL.Opt(NewsArticle)], ['query']),
     'getNewsArticles' : IDL.Func([], [IDL.Vec(NewsArticle)], ['query']),
     'getNotifications' : IDL.Func([], [IDL.Vec(Notification)], ['query']),
-    'getPlayerStats' : IDL.Func(
-        [IDL.Text],
-        [IDL.Opt(PlayerProfile)],
-        ['query'],
-      ),
+    'getPlayerStats' : IDL.Func([IDL.Text], [IDL.Opt(Player)], ['query']),
     'getTeamRankings' : IDL.Func([], [IDL.Vec(TeamRanking)], ['query']),
     'getUserProfile' : IDL.Func(
         [IDL.Principal],
@@ -251,7 +273,7 @@ export const idlFactory = ({ IDL }) => {
     'updateFantasyPoints' : IDL.Func([IDL.Principal, IDL.Nat], [], []),
     'updateMatchScore' : IDL.Func([IDL.Text, MatchScore], [], []),
     'upsertMatchSchedule' : IDL.Func([IDL.Text, MatchSchedule], [], []),
-    'upsertPlayerProfile' : IDL.Func([IDL.Text, PlayerProfile], [], []),
+    'upsertPlayer' : IDL.Func([IDL.Text, Player], [], []),
     'upsertTeamRanking' : IDL.Func([IDL.Nat, TeamRanking], [], []),
   });
 };

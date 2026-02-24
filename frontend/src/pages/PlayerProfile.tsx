@@ -5,7 +5,7 @@ import { SkeletonCard } from '../components/SkeletonCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Trophy, Target, TrendingUp, Zap } from 'lucide-react';
-import type { PlayerProfile as PlayerProfileType } from '../backend';
+import type { Player } from '../backend';
 import React from 'react';
 
 const roleColors: Record<string, string> = {
@@ -40,7 +40,7 @@ export function PlayerProfile() {
   const { data: playerData, isLoading } = usePlayerStats(playerId);
 
   const mockPlayer = MOCK_PLAYERS.find((p) => p.id === playerId);
-  const player: PlayerProfileType | null = playerData ?? mockPlayer?.profile ?? null;
+  const player: Player | null = playerData ?? mockPlayer?.profile ?? null;
 
   if (isLoading) {
     return (
@@ -84,21 +84,17 @@ export function PlayerProfile() {
           </div>
           <div className="flex-1">
             <h1 className="font-display font-bold text-2xl text-foreground">{player.name}</h1>
-            <p className="text-muted-foreground text-sm">{player.nationality}</p>
-            <div className="flex items-center gap-2 mt-2">
-              <Badge
-                className={`text-xs ${roleColors[player.role] || 'bg-muted text-muted-foreground'}`}
-              >
+            <p className="text-muted-foreground text-sm mt-0.5">{player.nationality}</p>
+            <div className="mt-2">
+              <Badge className={`text-xs font-semibold ${roleColors[player.role] ?? 'bg-muted text-muted-foreground'}`}>
                 {player.role}
               </Badge>
-              {Number(player.stats.iccRanking) > 0 && (
-                <div className="flex items-center gap-1">
-                  <Trophy className="w-3.5 h-3.5 text-accent" />
-                  <span className="text-xs font-semibold text-accent">
-                    ICC #{Number(player.stats.iccRanking)}
-                  </span>
-                </div>
-              )}
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="text-xs text-muted-foreground">ICC Ranking</div>
+            <div className="font-display font-bold text-3xl text-primary">
+              #{player.stats.iccRanking.toString()}
             </div>
           </div>
         </div>
@@ -107,17 +103,18 @@ export function PlayerProfile() {
       {/* Batting Stats */}
       {isBatsman && (
         <div className="cricket-card p-4">
-          <div className="flex items-center gap-2 mb-3">
-            <Target className="w-4 h-4 text-primary" />
-            <h2 className="font-semibold text-sm">Batting Statistics</h2>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
+          <h2 className="font-display font-semibold text-base mb-3 flex items-center gap-2">
+            <Trophy className="w-4 h-4 text-primary" />
+            Batting Statistics
+          </h2>
+          <div className="grid grid-cols-3 gap-3">
             <StatBox
               label="Total Runs"
               value={Number(player.stats.totalRuns).toLocaleString()}
+              icon={Target}
             />
             <StatBox
-              label="Average"
+              label="Avg"
               value={player.stats.battingAverage.toFixed(1)}
               icon={TrendingUp}
             />
@@ -133,25 +130,29 @@ export function PlayerProfile() {
       {/* Bowling Stats */}
       {isBowler && (
         <div className="cricket-card p-4">
-          <div className="flex items-center gap-2 mb-3">
+          <h2 className="font-display font-semibold text-base mb-3 flex items-center gap-2">
             <Zap className="w-4 h-4 text-accent" />
-            <h2 className="font-semibold text-sm">Bowling Statistics</h2>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-            <StatBox label="Wickets" value={Number(player.stats.wickets).toString()} />
+            Bowling Statistics
+          </h2>
+          <div className="grid grid-cols-2 gap-3">
+            <StatBox
+              label="Wickets"
+              value={player.stats.wickets.toString()}
+              icon={Target}
+            />
             <StatBox
               label="Economy"
               value={player.stats.economyRate.toFixed(2)}
               icon={TrendingUp}
             />
-            <StatBox
-              label="ICC Rank"
-              value={`#${Number(player.stats.iccRanking)}`}
-              icon={Trophy}
-            />
           </div>
         </div>
       )}
+
+      {/* Footer note */}
+      <p className="text-xs text-muted-foreground text-center pb-2">
+        Statistics updated as of {new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+      </p>
     </div>
   );
 }

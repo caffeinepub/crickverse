@@ -1,413 +1,51 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "CrickVerse – Modern Cricket App Frontend Implementation",
+  "title": "Fix Live Score Display and Score Card Not Showing",
   "requirements": [
     {
-      "id": "REQ-1",
-      "summary": "Implement Live Match Scores screen with real-time score updates, batting/bowling figures, and auto-refresh polling",
+      "id": "REQ-14",
+      "summary": "Fix LiveMatchScores component to correctly fetch and render live score data with polling, ensuring runs, wickets, overs, CRR, and RRR are always visible using mock data fallback when backend returns empty.",
       "acceptanceCriteria": [
-        "Live match card shows runs/wickets/overs in the format e.g. '145/3 (18.2 ov)'",
-        "Current run rate and required run rate are displayed",
-        "Strike rate for the current batsman is visible",
-        "Scores refresh automatically at a set interval (polling)"
+        "The Home page displays at least one live match score card with runs, wickets, overs, CRR, and RRR values populated.",
+        "If the backend returns no active matches, mock data score cards are displayed instead of a blank section.",
+        "The live score section polls for updates at a regular interval (e.g., every 15–30 seconds) and reflects updated values without a full page reload.",
+        "The 'LIVE' pulse badge is visible on active match cards.",
+        "No console errors or silent failures occur when the live scores query executes."
       ],
       "file_operations": [
         {
           "path": "frontend/src/components/LiveMatchScores.tsx",
-          "operation": "create",
-          "description": "Create LiveMatchScores component that fetches live match data from getLiveMatchScores(), displays match cards with runs/wickets/overs format, current/required run rates, and implements polling logic using setInterval to refresh scores every 30 seconds. Include loading skeleton state."
-        },
-        {
-          "path": "frontend/src/hooks/useLiveMatchScores.ts",
-          "operation": "create",
-          "description": "Create custom hook that wraps getLiveMatchScores() backend method with React Query, implements polling with refetchInterval option, and provides loading/error states."
-        }
-      ]
-    },
-    {
-      "id": "REQ-2",
-      "summary": "Implement Match Schedule screen with filterable upcoming/past matches by format",
-      "acceptanceCriteria": [
-        "Schedule has tabs or filters for Upcoming, Live, and Past matches",
-        "Each match card shows format badge (T20 / ODI / Test), team names, date, and venue",
-        "Past matches show final result/score summary",
-        "Filter by format (T20, ODI, Test) works correctly"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/MatchSchedule.tsx",
-          "operation": "create",
-          "description": "Create MatchSchedule component that fetches match schedule data from getMatchSchedule() and filterMatchesByFormat(), displays filterable list with tabs for Upcoming/Live/Past, shows format badges, team names, venue, date/time, and match status. Include filter controls for T20/ODI/Test formats."
-        },
-        {
-          "path": "frontend/src/hooks/useMatchSchedule.ts",
-          "operation": "create",
-          "description": "Create custom hook that wraps getMatchSchedule() and filterMatchesByFormat() backend methods with React Query, manages filter state, and provides schedule data grouped by status."
-        }
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "summary": "Implement Player Profile pages with cricket statistics, ICC ranking, and profile details",
-      "acceptanceCriteria": [
-        "Player profile page shows name, country, role (Batsman/Bowler/All-rounder/WK)",
-        "Batting stats (matches, runs, average, strike rate, 50s, 100s) are displayed",
-        "Bowling stats (matches, wickets, economy, average) are displayed where applicable",
-        "ICC ranking is shown for ranked players"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/PlayerProfile.tsx",
-          "operation": "create",
-          "description": "Create PlayerProfile page component that fetches player data from getPlayerStats(playerId) using route parameter, displays profile photo placeholder, name, nationality, role, batting stats (runs, average, strike rate), bowling stats (wickets, economy, average), and ICC ranking. Include loading skeleton."
-        },
-        {
-          "path": "frontend/src/hooks/usePlayerStats.ts",
-          "operation": "create",
-          "description": "Create custom hook that wraps getPlayerStats() backend method with React Query, accepts playerId parameter, and provides player profile data with loading/error states."
-        },
-        {
-          "path": "frontend/src/App.tsx",
           "operation": "modify",
-          "description": "Add route for /player/:playerId that renders PlayerProfile page component. Wire into existing React Router configuration."
-        }
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "summary": "Implement Team Rankings screen with ICC rankings for Test/ODI/T20I formats",
-      "acceptanceCriteria": [
-        "Rankings page has tabs for Teams and Players",
-        "Teams tab shows Test, ODI, T20I sub-tabs with ranked team list",
-        "Players tab shows Batting and Bowling sub-tabs with ranked player list",
-        "Each row shows rank, name, rating/points"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/TeamRankings.tsx",
-          "operation": "create",
-          "description": "Create TeamRankings component that fetches ranking data from getTeamRankings(), displays tabs for Teams/Players with format sub-tabs (Test/ODI/T20I for teams, Batting/Bowling for players), shows rank number, name, rating, and points in table/card layout."
+          "description": "Fix the component to ensure the useGetLiveMatchScores query is correctly configured with automatic polling (refetchInterval: 15000-30000ms). Verify that the data pipeline from the backend query hook works end-to-end. Ensure the component always renders score cards with runs, wickets, overs, CRR, and RRR values by falling back to mockLiveScores from frontend/src/lib/mockData.ts when the backend returns an empty array. Confirm the 'LIVE' pulse badge is visible on all active match cards. Handle loading and error states gracefully without displaying a blank section."
         },
         {
-          "path": "frontend/src/hooks/useTeamRankings.ts",
-          "operation": "create",
-          "description": "Create custom hook that wraps getTeamRankings() backend method with React Query, filters rankings by format and type, and provides formatted ranking data."
-        }
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "summary": "Implement Match Highlights section with video highlight cards and detail view",
-      "acceptanceCriteria": [
-        "Highlights section shows a scrollable list of highlight cards with thumbnail and title",
-        "Each card shows match context and key moment description",
-        "Cards are grouped by recent matches",
-        "Tapping a card opens a detail view or embedded video player"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/MatchHighlights.tsx",
-          "operation": "create",
-          "description": "Create MatchHighlights component that fetches highlights from getMatchHighlights(), displays scrollable grid of highlight cards with thumbnail, match title, duration, and description. Wire card clicks to navigate to highlight detail page."
-        },
-        {
-          "path": "frontend/src/pages/HighlightDetail.tsx",
-          "operation": "create",
-          "description": "Create HighlightDetail page that fetches single highlight from getMatchHighlight(id) using route parameter, displays full highlight details with embedded video player placeholder (mock), match context, and key moments description."
-        },
-        {
-          "path": "frontend/src/hooks/useMatchHighlights.ts",
-          "operation": "create",
-          "description": "Create custom hook that wraps getMatchHighlights() and getMatchHighlight() backend methods with React Query, provides highlights list and individual highlight retrieval."
-        },
-        {
-          "path": "frontend/src/App.tsx",
+          "path": "frontend/src/hooks/useQueries.ts",
           "operation": "modify",
-          "description": "Add route for /highlight/:id that renders HighlightDetail page component. Wire into existing React Router configuration."
+          "description": "Review and fix the useGetLiveMatchScores hook to ensure it correctly calls actor.getLiveMatchScores() and returns the full MatchScore array. Verify the query is properly enabled when the actor is available. Add refetchInterval configuration (15000-30000ms) to enable automatic polling for live updates. Ensure proper error handling so silent failures are caught and logged to the console."
         }
       ]
     },
     {
-      "id": "REQ-6",
-      "summary": "Implement Fantasy Team Builder with player selection, captain assignment, and points tracking (authenticated users only)",
+      "id": "REQ-15",
+      "summary": "Fix scorecard display within each live match score card to correctly render current batsmen (name, runs, balls, strike rate) and bowler (name, overs, runs conceded, wickets, economy) from backend data with mock fallback.",
       "acceptanceCriteria": [
-        "User can browse and select players (max 11) for their fantasy team",
-        "User can designate one captain (2x points) and one vice-captain (1.5x points)",
-        "Fantasy points are calculated and displayed based on player performance data",
-        "User's team composition is persisted and retrievable across sessions",
-        "Team composition validation enforces role balance (e.g. at least 1 WK, min batsmen/bowlers)"
+        "Each live match score card displays a scorecard section with at least the current batsmen's name, runs scored, and balls faced.",
+        "Each live match score card displays the current bowler's name, overs bowled, runs given, and wickets taken.",
+        "Scorecard data is sourced from the backend MatchScore type; mock data is used as fallback when backend returns empty.",
+        "The scorecard section is visually distinct within the card and does not overflow or break the card layout.",
+        "Scorecard renders correctly in both light and dark themes."
       ],
       "file_operations": [
-        {
-          "path": "frontend/src/pages/FantasyTeamBuilder.tsx",
-          "operation": "create",
-          "description": "Create FantasyTeamBuilder page component that fetches user's fantasy team from getMyFantasyTeam(), displays player selection UI with role-based filtering, implements 11-player limit validation, captain/vice-captain selection, role balance validation (min 1 WK, min batsmen/bowlers), and saves team via saveFantasyTeam(). Show fantasy points calculation. Requires authentication - use the authorization component to verify user is logged in before displaying team builder."
-        },
-        {
-          "path": "frontend/src/hooks/useFantasyTeam.ts",
-          "operation": "create",
-          "description": "Create custom hook that wraps getMyFantasyTeam() and saveFantasyTeam() backend methods with React Query, provides fantasy team data, save mutation, and optimistic updates. Include loading states."
-        },
-        {
-          "path": "frontend/src/components/PlayerSelector.tsx",
-          "operation": "create",
-          "description": "Create PlayerSelector component for fantasy team builder that displays available players with role badges, selection checkboxes, and enforces selection rules (max 11, role balance). Include search and role filter controls."
-        }
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "summary": "Implement Cricket News section with article feed and detail view",
-      "acceptanceCriteria": [
-        "News feed shows a list of article cards with headline, thumbnail, source, and timestamp",
-        "A 'Trending' section or badge highlights trending stories",
-        "Tapping an article opens a detail page with full content",
-        "News feed can be refreshed by the user"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/NewsFeed.tsx",
-          "operation": "create",
-          "description": "Create NewsFeed component that fetches news articles from getNewsArticles(), displays article cards with headline, thumbnail, source, and relative timestamp. Include trending badge for recent articles. Wire card clicks to navigate to article detail page. Implement pull-to-refresh using React Query refetch."
-        },
-        {
-          "path": "frontend/src/pages/NewsArticleDetail.tsx",
-          "operation": "create",
-          "description": "Create NewsArticleDetail page that fetches single article from getNewsArticle(id) using route parameter, displays full article content with headline, thumbnail, source, timestamp, and content body."
-        },
-        {
-          "path": "frontend/src/hooks/useNewsArticles.ts",
-          "operation": "create",
-          "description": "Create custom hook that wraps getNewsArticles() and getNewsArticle() backend methods with React Query, provides news list with trending logic and individual article retrieval."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Add route for /news/:id that renders NewsArticleDetail page component. Wire into existing React Router configuration."
-        }
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "summary": "Implement in-app notification system with banners and notification inbox",
-      "acceptanceCriteria": [
-        "In-app notification bell icon shows unread count badge",
-        "Notifications inbox lists alerts for: match start, wicket, and player milestone events",
-        "Each notification shows event type, description, and timestamp",
-        "New notifications trigger a visible banner/toast within the app"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/NotificationBell.tsx",
-          "operation": "create",
-          "description": "Create NotificationBell component that fetches notifications from getNotifications(), displays bell icon with unread count badge in header/nav, and opens NotificationInbox dropdown/modal on click. Implement polling to check for new notifications."
-        },
-        {
-          "path": "frontend/src/components/NotificationInbox.tsx",
-          "operation": "create",
-          "description": "Create NotificationInbox component that displays list of notifications with event type icons, message, and relative timestamp. Group by read/unread status. Support marking as read."
-        },
-        {
-          "path": "frontend/src/components/NotificationToast.tsx",
-          "operation": "create",
-          "description": "Create NotificationToast component that displays in-app toast banner for new notifications. Use a toast library or custom implementation with fade-in animation. Show event type, message, and auto-dismiss after 5 seconds."
-        },
-        {
-          "path": "frontend/src/hooks/useNotifications.ts",
-          "operation": "create",
-          "description": "Create custom hook that wraps getNotifications() backend method with React Query, implements polling for new notifications, tracks unread count, and triggers toast display for new items."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Add NotificationBell component to app header/layout. Wire NotificationToast into root App component to display global notification banners."
-        }
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "summary": "Implement bottom navigation bar with Home dashboard showing live matches, news, and rankings highlights",
-      "acceptanceCriteria": [
-        "Bottom nav bar is always visible with icons and labels for Home, Matches, Fantasy, News, Profile",
-        "Active tab is visually highlighted",
-        "Home dashboard shows live match cards, top news snippets, and a rankings preview",
-        "Navigation between tabs is smooth with no full-page reload jank"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/BottomNav.tsx",
-          "operation": "create",
-          "description": "Create BottomNav component with five tabs (Home, Matches, Fantasy, News, Profile) using React Router NavLink. Display icons and labels for each tab. Highlight active tab with color/underline. Position fixed at bottom of viewport."
-        },
-        {
-          "path": "frontend/src/pages/Home.tsx",
-          "operation": "create",
-          "description": "Create Home dashboard page that displays live match summary cards (from getLiveMatchScores), top news snippets (from getNewsArticles - show first 3), and rankings preview section (from getTeamRankings - show top 5). Use the generated stadium background image frontend/public/assets/generated/stadium-hero.dim_1440x600.png as hero section. Include quick navigation links to full screens."
-        },
-        {
-          "path": "frontend/src/pages/Matches.tsx",
-          "operation": "create",
-          "description": "Create Matches page that renders MatchSchedule component. This is the main matches tab view."
-        },
-        {
-          "path": "frontend/src/pages/Fantasy.tsx",
-          "operation": "create",
-          "description": "Create Fantasy page that renders FantasyTeamBuilder component. This is the main fantasy tab view. Requires authentication - redirect to login if not authenticated."
-        },
-        {
-          "path": "frontend/src/pages/News.tsx",
-          "operation": "create",
-          "description": "Create News page that renders NewsFeed component. This is the main news tab view."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Add routes for / (Home), /matches (Matches), /fantasy (Fantasy), /news (News), /profile (Profile). Add BottomNav component to root layout so it appears on all pages. Wire React Router navigation."
-        }
-      ]
-    },
-    {
-      "id": "REQ-10",
-      "summary": "Implement dark mode and light mode support with toggle in Profile screen",
-      "acceptanceCriteria": [
-        "App renders correctly in both dark and light mode",
-        "Mode toggle is accessible from the Profile tab",
-        "User's theme preference is persisted across sessions",
-        "App defaults to the device's system theme on first launch"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/hooks/useTheme.ts",
-          "operation": "create",
-          "description": "Create custom hook that manages theme state (dark/light), detects system preference using matchMedia, persists theme choice to localStorage, and toggles HTML class for Tailwind dark mode. Default to system preference on first visit."
-        },
-        {
-          "path": "frontend/src/components/ThemeToggle.tsx",
-          "operation": "create",
-          "description": "Create ThemeToggle component that uses useTheme hook to display toggle switch (sun/moon icons) and switches between dark and light modes. Wire into Profile page."
-        },
-        {
-          "path": "frontend/tailwind.config.js",
-          "operation": "modify",
-          "description": "Ensure darkMode: 'class' is configured in Tailwind config to enable dark mode via class strategy. Add dark mode color variants for cricket theme colors (dark green, navy blue, whites)."
-        },
-        {
-          "path": "frontend/src/index.css",
-          "operation": "modify",
-          "description": "Add CSS custom properties for light and dark theme colors. Define cricket-themed color palette for both modes: dark green (#1B5E20), navy blue (#0D1B2A), cream/white. Apply dark mode styles using Tailwind dark: variants."
-        }
-      ]
-    },
-    {
-      "id": "REQ-11",
-      "summary": "Implement loading skeleton screens and smooth animations for all data-fetching views",
-      "acceptanceCriteria": [
-        "Skeleton placeholder UI is shown while data is loading for all list/detail screens",
-        "Cards animate in with a subtle fade or slide on first render",
-        "Transitions between tabs are animated smoothly",
-        "No visible layout shift after data loads"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/SkeletonCard.tsx",
-          "operation": "create",
-          "description": "Create reusable SkeletonCard component using Tailwind animate-pulse for loading states. Variants for match card, news card, player card, and ranking row skeletons."
-        },
-        {
-          "path": "frontend/src/components/SkeletonList.tsx",
-          "operation": "create",
-          "description": "Create SkeletonList component that renders multiple SkeletonCard instances for list loading states. Accepts count and variant props."
-        },
-        {
-          "path": "frontend/src/index.css",
-          "operation": "modify",
-          "description": "Add CSS animations for card fade-in and slide-up entry animations using keyframes. Add transition classes for smooth tab switching. Ensure no layout shift by reserving space with min-height."
-        },
         {
           "path": "frontend/src/components/LiveMatchScores.tsx",
           "operation": "modify",
-          "description": "Integrate SkeletonList component to display loading skeletons while match data is fetching. Add fade-in animation to match cards after data loads."
+          "description": "Add or fix the scorecard rendering section within each live match score card. For each MatchScore item, render the batsmen array showing each batsman's name, runs, balls, and strikeRate from the PlayerScore type. Similarly, render the bowlers array showing each bowler's name, overs, runsConceded, wickets, and economy. Ensure the scorecard section uses appropriate Tailwind styling to remain visually distinct, responsive, and non-overflowing within the card. Verify that the styling works correctly in both light and dark themes using the theme custom properties from frontend/src/index.css. When using mock data fallback, ensure the mockLiveScores in frontend/src/lib/mockData.ts includes complete batsmen and bowlers arrays with all required PlayerScore fields."
         },
         {
-          "path": "frontend/src/components/NewsFeed.tsx",
+          "path": "frontend/src/lib/mockData.ts",
           "operation": "modify",
-          "description": "Integrate SkeletonList component to display loading skeletons while news data is fetching. Add fade-in animation to news cards after data loads."
-        },
-        {
-          "path": "frontend/src/pages/PlayerProfile.tsx",
-          "operation": "modify",
-          "description": "Integrate skeleton placeholders for player profile sections while data is loading. Add fade-in animation after profile data loads."
-        },
-        {
-          "path": "frontend/src/components/TeamRankings.tsx",
-          "operation": "modify",
-          "description": "Integrate SkeletonList component to display loading skeletons for ranking rows while data is fetching. Add fade-in animation to ranking table after data loads."
-        }
-      ]
-    },
-    {
-      "id": "REQ-12",
-      "summary": "Implement Profile screen with user info, fantasy team summary, settings, and theme toggle",
-      "acceptanceCriteria": [
-        "Profile tab shows user avatar, display name, and a summary of their fantasy team",
-        "Settings section includes dark/light mode toggle",
-        "Notification preferences can be viewed (on/off per event type)",
-        "Profile data is stored and retrieved from the backend"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/Profile.tsx",
-          "operation": "create",
-          "description": "Create Profile page that fetches user profile from getCallerUserProfile(), displays avatar, display name, favorite team, fantasy team summary (from getMyFantasyTeam), settings section with ThemeToggle component, and notification preferences toggles (view only). Use the authorization component to verify user is logged in before displaying profile. If user has no profile, show profile setup form to save via saveCallerUserProfile()."
-        },
-        {
-          "path": "frontend/src/components/ProfileSetup.tsx",
-          "operation": "create",
-          "description": "Create ProfileSetup modal/form component that prompts new users for display name, favorite team, and avatar selection on first login. Save profile using saveCallerUserProfile(). Follow authorization component guidance to prevent modal flash by checking isFetched state."
-        },
-        {
-          "path": "frontend/src/hooks/useUserProfile.ts",
-          "operation": "create",
-          "description": "Create custom hook that wraps getCallerUserProfile() and saveCallerUserProfile() backend methods with React Query. Follow authorization component guidance for preventing profile setup modal flash by returning custom isLoading and isFetched states that account for actor availability."
-        }
-      ]
-    },
-    {
-      "id": "REQ-13",
-      "summary": "Apply cricket-themed visual design system with dark green, navy blue, cream palette and stadium background hero",
-      "acceptanceCriteria": [
-        "Primary colors are dark green (#1B5E20 range) and deep navy blue (#0D1B2A range)",
-        "Stadium background image is used as hero/header on the Home screen",
-        "Typography is clean and modern with clear hierarchy (headings, subheadings, body)",
-        "Card components have consistent border-radius, shadow, and padding",
-        "Color scheme is consistent across all screens in both dark and light modes"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/index.css",
-          "operation": "modify",
-          "description": "Define cricket-themed color palette using CSS custom properties: --color-cricket-green (#1B5E20), --color-cricket-navy (#0D1B2A), --color-cricket-cream (#FFF8E7). Add typography scale with clear hierarchy (headings: font-bold text-2xl/xl/lg, body: text-base). Define card base styles with consistent border-radius (rounded-lg), shadow (shadow-md), and padding (p-4/6). Apply color scheme to light and dark mode variants."
-        },
-        {
-          "path": "frontend/tailwind.config.js",
-          "operation": "modify",
-          "description": "Extend Tailwind theme with cricket color palette: cricketGreen (#1B5E20), cricketNavy (#0D1B2A), cricketCream (#FFF8E7). Configure custom spacing, border-radius, and shadow utilities to match design system. Ensure dark mode variants use appropriate contrasts."
-        },
-        {
-          "path": "frontend/src/pages/Home.tsx",
-          "operation": "modify",
-          "description": "Add hero section at top of Home page that uses the generated stadium background image frontend/public/assets/generated/stadium-hero.dim_1440x600.png as background. Include CrickVerse logo frontend/public/assets/generated/crickverse-logo.dim_256x256.png and tagline overlay. Apply cricket theme colors to all sections."
-        },
-        {
-          "path": "frontend/src/components/Layout.tsx",
-          "operation": "create",
-          "description": "Create Layout component that wraps page content with consistent header (including NotificationBell and logo), applies cricket theme background colors, and includes BottomNav. Use cricket color palette for header/footer. Wire into App component as root layout."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Wrap all routes with Layout component to ensure consistent cricket-themed header, footer, and background across all pages."
+          "description": "Review and update the mockLiveScores array to ensure each MatchScore object includes complete and realistic batsmen and bowlers arrays. Each PlayerScore in the batsmen array must have name, runs, balls, strikeRate, and placeholder values for bowling fields (overs: 0, wickets: 0n, runsConceded: 0n, economy: 0). Each PlayerScore in the bowlers array must have name, overs, runsConceded, wickets, economy, and placeholder values for batting fields (runs: 0n, balls: 0n, strikeRate: 0). Ensure at least 2 batsmen and 1-2 bowlers per match for realistic scorecard display."
         }
       ]
     }

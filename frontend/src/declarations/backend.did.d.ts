@@ -32,12 +32,15 @@ export interface MatchSchedule {
   'format' : string,
 }
 export interface MatchScore {
+  'id' : string,
+  'bowlers' : Array<PlayerScore>,
   'overs' : number,
   'battingTeam' : string,
   'runs' : bigint,
   'bowlingTeam' : string,
   'wickets' : bigint,
   'requiredRunRate' : number,
+  'batsmen' : Array<PlayerScore>,
   'currentRunRate' : number,
 }
 export interface NewsArticle {
@@ -54,12 +57,22 @@ export interface Notification {
   'message' : string,
   'timestamp' : Time,
 }
-export interface PlayerProfile {
+export interface Player {
   'name' : string,
   'role' : string,
   'nationality' : string,
   'stats' : PlayerStats,
   'photo' : string,
+}
+export interface PlayerScore {
+  'economy' : number,
+  'overs' : number,
+  'name' : string,
+  'runs' : bigint,
+  'wickets' : bigint,
+  'strikeRate' : number,
+  'balls' : bigint,
+  'runsConceded' : bigint,
 }
 export interface PlayerStats {
   'iccRanking' : bigint,
@@ -102,7 +115,7 @@ export interface _SERVICE {
   'getNewsArticle' : ActorMethod<[bigint], [] | [NewsArticle]>,
   'getNewsArticles' : ActorMethod<[], Array<NewsArticle>>,
   'getNotifications' : ActorMethod<[], Array<Notification>>,
-  'getPlayerStats' : ActorMethod<[string], [] | [PlayerProfile]>,
+  'getPlayerStats' : ActorMethod<[string], [] | [Player]>,
   'getTeamRankings' : ActorMethod<[], Array<TeamRanking>>,
   'getUserProfile' : ActorMethod<[Principal], [] | [UserProfile]>,
   'isCallerAdmin' : ActorMethod<[], boolean>,
@@ -111,7 +124,7 @@ export interface _SERVICE {
   'updateFantasyPoints' : ActorMethod<[Principal, bigint], undefined>,
   'updateMatchScore' : ActorMethod<[string, MatchScore], undefined>,
   'upsertMatchSchedule' : ActorMethod<[string, MatchSchedule], undefined>,
-  'upsertPlayerProfile' : ActorMethod<[string, PlayerProfile], undefined>,
+  'upsertPlayer' : ActorMethod<[string, Player], undefined>,
   'upsertTeamRanking' : ActorMethod<[bigint, TeamRanking], undefined>,
 }
 export declare const idlService: IDL.ServiceClass;

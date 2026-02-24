@@ -7,14 +7,24 @@ export interface None {
     __kind__: "None";
 }
 export type Option<T> = Some<T> | None;
+export interface Player {
+    name: string;
+    role: string;
+    nationality: string;
+    stats: PlayerStats;
+    photo: string;
+}
 export type Time = bigint;
 export interface MatchScore {
+    id: string;
+    bowlers: Array<PlayerScore>;
     overs: number;
     battingTeam: string;
     runs: bigint;
     bowlingTeam: string;
     wickets: bigint;
     requiredRunRate: number;
+    batsmen: Array<PlayerScore>;
     currentRunRate: number;
 }
 export interface MatchHighlight {
@@ -25,25 +35,28 @@ export interface MatchHighlight {
     description: string;
     videoUrl: string;
 }
-export interface Notification {
-    id: bigint;
-    notificationType: string;
-    message: string;
-    timestamp: Time;
-}
-export interface PlayerProfile {
-    name: string;
-    role: string;
-    nationality: string;
-    stats: PlayerStats;
-    photo: string;
-}
 export interface TeamRanking {
     teamName: string;
     rank: bigint;
     rating: bigint;
     points: bigint;
     format: string;
+}
+export interface Notification {
+    id: bigint;
+    notificationType: string;
+    message: string;
+    timestamp: Time;
+}
+export interface PlayerScore {
+    economy: number;
+    overs: number;
+    name: string;
+    runs: bigint;
+    wickets: bigint;
+    strikeRate: number;
+    balls: bigint;
+    runsConceded: bigint;
 }
 export interface NewsArticle {
     id: bigint;
@@ -100,7 +113,7 @@ export interface backendInterface {
     getNewsArticle(id: bigint): Promise<NewsArticle | null>;
     getNewsArticles(): Promise<Array<NewsArticle>>;
     getNotifications(): Promise<Array<Notification>>;
-    getPlayerStats(playerId: string): Promise<PlayerProfile | null>;
+    getPlayerStats(playerId: string): Promise<Player | null>;
     getTeamRankings(): Promise<Array<TeamRanking>>;
     getUserProfile(user: Principal): Promise<UserProfile | null>;
     isCallerAdmin(): Promise<boolean>;
@@ -109,6 +122,6 @@ export interface backendInterface {
     updateFantasyPoints(user: Principal, points: bigint): Promise<void>;
     updateMatchScore(matchId: string, score: MatchScore): Promise<void>;
     upsertMatchSchedule(matchId: string, schedule: MatchSchedule): Promise<void>;
-    upsertPlayerProfile(playerId: string, profile: PlayerProfile): Promise<void>;
+    upsertPlayer(playerId: string, player: Player): Promise<void>;
     upsertTeamRanking(rankId: bigint, ranking: TeamRanking): Promise<void>;
 }

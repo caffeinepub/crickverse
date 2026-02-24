@@ -8,19 +8,12 @@ import Order "mo:core/Order";
 import Runtime "mo:core/Runtime";
 import MixinAuthorization "authorization/MixinAuthorization";
 import AccessControl "authorization/access-control";
+import Migration "migration";
 
+(with migration = Migration.run)
 actor {
   // Types
-  public type PlayerStats = {
-    totalRuns : Nat;
-    wickets : Nat;
-    battingAverage : Float;
-    strikeRate : Float;
-    economyRate : Float;
-    iccRanking : Nat;
-  };
-
-  public type PlayerProfile = {
+  public type Player = {
     name : Text;
     nationality : Text;
     role : Text;
@@ -37,6 +30,7 @@ actor {
   };
 
   public type MatchScore = {
+    id : Text;
     runs : Nat;
     wickets : Nat;
     overs : Float;
@@ -44,6 +38,8 @@ actor {
     requiredRunRate : Float;
     battingTeam : Text;
     bowlingTeam : Text;
+    batsmen : [PlayerScore];
+    bowlers : [PlayerScore];
   };
 
   public type MatchSchedule = {
@@ -52,12 +48,6 @@ actor {
     dateTime : Time.Time;
     format : Text;
     matchStatus : Text;
-  };
-
-  public type UserProfile = {
-    displayName : Text;
-    avatar : Text;
-    favoriteTeam : Text;
   };
 
   public type Notification = {
@@ -92,8 +82,34 @@ actor {
     videoUrl : Text;
   };
 
+  public type PlayerStats = {
+    totalRuns : Nat;
+    wickets : Nat;
+    battingAverage : Float;
+    strikeRate : Float;
+    economyRate : Float;
+    iccRanking : Nat;
+  };
+
+  public type PlayerScore = {
+    name : Text;
+    runs : Nat;
+    balls : Nat;
+    strikeRate : Float;
+    overs : Float;
+    runsConceded : Nat;
+    wickets : Nat;
+    economy : Float;
+  };
+
+  public type UserProfile = {
+    displayName : Text;
+    avatar : Text;
+    favoriteTeam : Text;
+  };
+
   // State
-  let playerProfiles = Map.empty<Text, PlayerProfile>();
+  let players = Map.empty<Text, Player>();
   let teamRankings = Map.empty<Nat, TeamRanking>();
   let matchScores = Map.empty<Text, MatchScore>();
   let matchSchedules = Map.empty<Text, MatchSchedule>();
@@ -107,8 +123,7 @@ actor {
   let accessControlState = AccessControl.initState();
   include MixinAuthorization(accessControlState);
 
-  // ── User Profile Functions (required by instructions) ──────────────────────
-
+  // User Profile Functions (required by instructions)
   public query ({ caller }) func getCallerUserProfile() : async ?UserProfile {
     if (not (AccessControl.hasPermission(accessControlState, caller, #user))) {
       Runtime.trap("Unauthorized: Only users can view their profile");
@@ -130,29 +145,23 @@ actor {
     userProfiles.get(user);
   };
 
-  // ── Player Profile / Stats Functions ──────────────────────────────────────
-
-  // Public data — no auth required
-  public query func getPlayerStats(playerId : Text) : async ?PlayerProfile {
-    playerProfiles.get(playerId);
+  // Player Profile / Stats Functions
+  public query func getPlayerStats(playerId : Text) : async ?Player {
+    players.get(playerId);
   };
 
-  // Admin-only: add or update a player profile
-  public shared ({ caller }) func upsertPlayerProfile(playerId : Text, profile : PlayerProfile) : async () {
+  public shared ({ caller }) func upsertPlayer(playerId : Text, player : Player) : async () {
     if (not (AccessControl.hasPermission(accessControlState, caller, #admin))) {
       Runtime.trap("Unauthorized: Only admins can manage player profiles");
     };
-    playerProfiles.add(playerId, profile);
+    players.add(playerId, player);
   };
 
-  // ── Team Rankings Functions ────────────────────────────────────────────────
-
-  // Public data — no auth required
+  // Team Rankings Functions
   public query func getTeamRankings() : async [TeamRanking] {
     teamRankings.values().toArray();
   };
 
-  // Admin-only: add or update a team ranking entry
   public shared ({ caller }) func upsertTeamRanking(rankId : Nat, ranking : TeamRanking) : async () {
     if (not (AccessControl.hasPermission(accessControlState, caller, #admin))) {
       Runtime.trap("Unauthorized: Only admins can manage team rankings");
@@ -160,9 +169,7 @@ actor {
     teamRankings.add(rankId, ranking);
   };
 
-  // ── Match Score Functions ──────────────────────────────────────────────────
-
-  // Admin-only: update live match score
+  // Match Score Functions
   public shared ({ caller }) func updateMatchScore(matchId : Text, score : MatchScore) : async () {
     if (not (AccessControl.hasPermission(accessControlState, caller, #admin))) {
       Runtime.trap("Unauthorized: Only admins can update match scores");
@@ -170,14 +177,11 @@ actor {
     matchScores.add(matchId, score);
   };
 
-  // Public data — no auth required
   public query func getLiveMatchScores() : async [MatchScore] {
     matchScores.values().toArray();
   };
 
-  // ── Match Schedule Functions ───────────────────────────────────────────────
-
-  // Admin-only: add or update a match schedule entry
+  // Match Schedule Functions
   public shared ({ caller }) func upsertMatchSchedule(matchId : Text, schedule : MatchSchedule) : async () {
     if (not (AccessControl.hasPermission(accessControlState, caller, #admin))) {
       Runtime.trap("Unauthorized: Only admins can manage match schedules");
@@ -185,21 +189,17 @@ actor {
     matchSchedules.add(matchId, schedule);
   };
 
-  // Public data — no auth required
   public query func getMatchSchedule() : async [MatchSchedule] {
     matchSchedules.values().toArray();
   };
 
-  // Public data — no auth required
   public query func filterMatchesByFormat(format : Text) : async [MatchSchedule] {
     matchSchedules.values().toArray().filter(
-      func(m : MatchSchedule) : Bool { m.format == format }
+      func(m) { m.format == format }
     );
   };
 
-  // ── Notification Functions ─────────────────────────────────────────────────
-
-  // Admin-only: push a new notification
+  // Notification Functions
   public shared ({ caller }) func addNotification(message : Text, notificationType : Text) : async () {
     if (not (AccessControl.hasPermission(accessControlState, caller, #admin))) {
       Runtime.trap("Unauthorized: Only admins can add notifications");
@@ -214,14 +214,11 @@ actor {
     notifications.add(id, notification);
   };
 
-  // Public data — any caller (including guests) can read notifications
   public query func getNotifications() : async [Notification] {
     notifications.values().toArray();
   };
 
-  // ── Fantasy Team Functions ─────────────────────────────────────────────────
-
-  // Authenticated users only: save their fantasy team
+  // Fantasy Team Functions
   public shared ({ caller }) func saveFantasyTeam(team : FantasyTeam) : async () {
     if (not (AccessControl.hasPermission(accessControlState, caller, #user))) {
       Runtime.trap("Unauthorized: Only users can manage fantasy teams");
@@ -232,7 +229,6 @@ actor {
     fantasyTeams.add(caller, team);
   };
 
-  // Authenticated users only: get their own fantasy team
   public query ({ caller }) func getMyFantasyTeam() : async ?FantasyTeam {
     if (not (AccessControl.hasPermission(accessControlState, caller, #user))) {
       Runtime.trap("Unauthorized: Only users can view fantasy teams");
@@ -240,13 +236,12 @@ actor {
     fantasyTeams.get(caller);
   };
 
-  // Admin-only: update fantasy points for a user
   public shared ({ caller }) func updateFantasyPoints(user : Principal, points : Nat) : async () {
     if (not (AccessControl.hasPermission(accessControlState, caller, #admin))) {
       Runtime.trap("Unauthorized: Only admins can update fantasy points");
     };
     switch (fantasyTeams.get(user)) {
-      case null { Runtime.trap("No fantasy team found for user") };
+      case (null) { Runtime.trap("No fantasy team found for user") };
       case (?existing) {
         let updated : FantasyTeam = {
           players = existing.players;
@@ -259,9 +254,7 @@ actor {
     };
   };
 
-  // ── News Functions ─────────────────────────────────────────────────────────
-
-  // Admin-only: add a news article
+  // News Functions
   public shared ({ caller }) func addNewsArticle(article : NewsArticle) : async () {
     if (not (AccessControl.hasPermission(accessControlState, caller, #admin))) {
       Runtime.trap("Unauthorized: Only admins can add news articles");
@@ -269,19 +262,15 @@ actor {
     newsArticles.add(article.id, article);
   };
 
-  // Public data — no auth required
   public query func getNewsArticles() : async [NewsArticle] {
     newsArticles.values().toArray();
   };
 
-  // Public data — no auth required
   public query func getNewsArticle(id : Nat) : async ?NewsArticle {
     newsArticles.get(id);
   };
 
-  // ── Match Highlights Functions ─────────────────────────────────────────────
-
-  // Admin-only: add a match highlight
+  // Match Highlights Functions
   public shared ({ caller }) func addMatchHighlight(highlight : MatchHighlight) : async () {
     if (not (AccessControl.hasPermission(accessControlState, caller, #admin))) {
       Runtime.trap("Unauthorized: Only admins can add match highlights");
@@ -289,12 +278,10 @@ actor {
     matchHighlights.add(highlight.id, highlight);
   };
 
-  // Public data — no auth required
   public query func getMatchHighlights() : async [MatchHighlight] {
     matchHighlights.values().toArray();
   };
 
-  // Public data — no auth required
   public query func getMatchHighlight(id : Nat) : async ?MatchHighlight {
     matchHighlights.get(id);
   };

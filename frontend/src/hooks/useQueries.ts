@@ -3,7 +3,7 @@ import { useActor } from './useActor';
 import type {
   MatchScore,
   MatchSchedule,
-  PlayerProfile,
+  Player,
   TeamRanking,
   MatchHighlight,
   FantasyTeam,
@@ -20,10 +20,15 @@ export function useLiveMatchScores() {
     queryKey: ['liveMatchScores'],
     queryFn: async () => {
       if (!actor) return [];
-      return actor.getLiveMatchScores();
+      try {
+        return await actor.getLiveMatchScores();
+      } catch (err) {
+        console.error('Failed to fetch live match scores:', err);
+        return [];
+      }
     },
     enabled: !!actor && !isFetching,
-    refetchInterval: 30_000,
+    refetchInterval: 20_000,
   });
 }
 
@@ -58,7 +63,7 @@ export function useFilterMatchesByFormat(format: string) {
 
 export function usePlayerStats(playerId: string) {
   const { actor, isFetching } = useActor();
-  return useQuery<PlayerProfile | null>({
+  return useQuery<Player | null>({
     queryKey: ['playerStats', playerId],
     queryFn: async () => {
       if (!actor) return null;

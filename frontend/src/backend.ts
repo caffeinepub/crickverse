@@ -89,14 +89,24 @@ export class ExternalBlob {
         return this;
     }
 }
+export interface Player {
+    name: string;
+    role: string;
+    nationality: string;
+    stats: PlayerStats;
+    photo: string;
+}
 export type Time = bigint;
 export interface MatchScore {
+    id: string;
+    bowlers: Array<PlayerScore>;
     overs: number;
     battingTeam: string;
     runs: bigint;
     bowlingTeam: string;
     wickets: bigint;
     requiredRunRate: number;
+    batsmen: Array<PlayerScore>;
     currentRunRate: number;
 }
 export interface MatchHighlight {
@@ -107,25 +117,28 @@ export interface MatchHighlight {
     description: string;
     videoUrl: string;
 }
-export interface Notification {
-    id: bigint;
-    notificationType: string;
-    message: string;
-    timestamp: Time;
-}
-export interface PlayerProfile {
-    name: string;
-    role: string;
-    nationality: string;
-    stats: PlayerStats;
-    photo: string;
-}
 export interface TeamRanking {
     teamName: string;
     rank: bigint;
     rating: bigint;
     points: bigint;
     format: string;
+}
+export interface Notification {
+    id: bigint;
+    notificationType: string;
+    message: string;
+    timestamp: Time;
+}
+export interface PlayerScore {
+    economy: number;
+    overs: number;
+    name: string;
+    runs: bigint;
+    wickets: bigint;
+    strikeRate: number;
+    balls: bigint;
+    runsConceded: bigint;
 }
 export interface NewsArticle {
     id: bigint;
@@ -183,7 +196,7 @@ export interface backendInterface {
     getNewsArticle(id: bigint): Promise<NewsArticle | null>;
     getNewsArticles(): Promise<Array<NewsArticle>>;
     getNotifications(): Promise<Array<Notification>>;
-    getPlayerStats(playerId: string): Promise<PlayerProfile | null>;
+    getPlayerStats(playerId: string): Promise<Player | null>;
     getTeamRankings(): Promise<Array<TeamRanking>>;
     getUserProfile(user: Principal): Promise<UserProfile | null>;
     isCallerAdmin(): Promise<boolean>;
@@ -192,10 +205,10 @@ export interface backendInterface {
     updateFantasyPoints(user: Principal, points: bigint): Promise<void>;
     updateMatchScore(matchId: string, score: MatchScore): Promise<void>;
     upsertMatchSchedule(matchId: string, schedule: MatchSchedule): Promise<void>;
-    upsertPlayerProfile(playerId: string, profile: PlayerProfile): Promise<void>;
+    upsertPlayer(playerId: string, player: Player): Promise<void>;
     upsertTeamRanking(rankId: bigint, ranking: TeamRanking): Promise<void>;
 }
-import type { FantasyTeam as _FantasyTeam, MatchHighlight as _MatchHighlight, NewsArticle as _NewsArticle, PlayerProfile as _PlayerProfile, UserProfile as _UserProfile, UserRole as _UserRole } from "./declarations/backend.did.d.ts";
+import type { FantasyTeam as _FantasyTeam, MatchHighlight as _MatchHighlight, NewsArticle as _NewsArticle, Player as _Player, UserProfile as _UserProfile, UserRole as _UserRole } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
     async _initializeAccessControlWithSecret(arg0: string): Promise<void> {
@@ -422,7 +435,7 @@ export class Backend implements backendInterface {
             return result;
         }
     }
-    async getPlayerStats(arg0: string): Promise<PlayerProfile | null> {
+    async getPlayerStats(arg0: string): Promise<Player | null> {
         if (this.processError) {
             try {
                 const result = await this.actor.getPlayerStats(arg0);
@@ -548,17 +561,17 @@ export class Backend implements backendInterface {
             return result;
         }
     }
-    async upsertPlayerProfile(arg0: string, arg1: PlayerProfile): Promise<void> {
+    async upsertPlayer(arg0: string, arg1: Player): Promise<void> {
         if (this.processError) {
             try {
-                const result = await this.actor.upsertPlayerProfile(arg0, arg1);
+                const result = await this.actor.upsertPlayer(arg0, arg1);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.upsertPlayerProfile(arg0, arg1);
+            const result = await this.actor.upsertPlayer(arg0, arg1);
             return result;
         }
     }
@@ -592,7 +605,7 @@ function from_candid_opt_n7(_uploadFile: (file: ExternalBlob) => Promise<Uint8Ar
 function from_candid_opt_n8(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_NewsArticle]): NewsArticle | null {
     return value.length === 0 ? null : value[0];
 }
-function from_candid_opt_n9(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_PlayerProfile]): PlayerProfile | null {
+function from_candid_opt_n9(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Player]): Player | null {
     return value.length === 0 ? null : value[0];
 }
 function from_candid_variant_n5(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {

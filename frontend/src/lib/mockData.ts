@@ -1,9 +1,60 @@
-import type { MatchScore, MatchSchedule, TeamRanking, MatchHighlight, NewsArticle, Notification, PlayerProfile } from '../backend';
+import type { MatchScore, MatchSchedule, TeamRanking, MatchHighlight, NewsArticle, Notification, Player } from '../backend';
+
+// ── Utility Functions ──────────────────────────────────────────────────────
+
+/**
+ * Formats a nanosecond bigint timestamp into a human-readable relative time string.
+ */
+export function formatTimestamp(nanoTimestamp: bigint): string {
+  const ms = Number(nanoTimestamp / 1_000_000n);
+  const diff = Date.now() - ms;
+  const seconds = Math.floor(diff / 1000);
+  if (seconds < 60) return 'Just now';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days}d ago`;
+  return new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/**
+ * Formats a nanosecond bigint timestamp into a match date/time string.
+ */
+export function formatMatchDate(nanoTimestamp: bigint): string {
+  const ms = Number(nanoTimestamp / 1_000_000n);
+  return new Date(ms).toLocaleString('en-GB', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+/**
+ * Returns an emoji icon for a given notification type.
+ */
+export function getNotificationIcon(type: string): string {
+  switch (type) {
+    case 'wicket': return '🎯';
+    case 'milestone': return '🏆';
+    case 'match_start': return '🏏';
+    case 'match_end': return '🏁';
+    case 'boundary': return '4️⃣';
+    case 'six': return '6️⃣';
+    default: return '🔔';
+  }
+}
+
+// ── Mock Data ──────────────────────────────────────────────────────────────
 
 // Mock live match scores for display when backend has no data
-export const MOCK_LIVE_SCORES: (MatchScore & { matchId: string; matchTitle: string })[] = [
+export const MOCK_LIVE_SCORES: (MatchScore & { matchTitle: string })[] = [
   {
-    matchId: 'ind-aus-t20-1',
+    id: 'ind-aus-t20-1',
     matchTitle: 'India vs Australia – 1st T20I',
     battingTeam: 'India',
     bowlingTeam: 'Australia',
@@ -12,9 +63,53 @@ export const MOCK_LIVE_SCORES: (MatchScore & { matchId: string; matchTitle: stri
     overs: 16.4,
     currentRunRate: 9.36,
     requiredRunRate: 8.12,
+    batsmen: [
+      {
+        name: 'Rohit Sharma',
+        runs: 72n,
+        balls: 48n,
+        strikeRate: 150.0,
+        overs: 0,
+        runsConceded: 0n,
+        wickets: 0n,
+        economy: 0,
+      },
+      {
+        name: 'Suryakumar Yadav',
+        runs: 38n,
+        balls: 22n,
+        strikeRate: 172.7,
+        overs: 0,
+        runsConceded: 0n,
+        wickets: 0n,
+        economy: 0,
+      },
+    ],
+    bowlers: [
+      {
+        name: 'Pat Cummins',
+        runs: 0n,
+        balls: 0n,
+        strikeRate: 0,
+        overs: 3.4,
+        runsConceded: 38n,
+        wickets: 2n,
+        economy: 10.36,
+      },
+      {
+        name: 'Mitchell Starc',
+        runs: 0n,
+        balls: 0n,
+        strikeRate: 0,
+        overs: 4.0,
+        runsConceded: 42n,
+        wickets: 1n,
+        economy: 10.5,
+      },
+    ],
   },
   {
-    matchId: 'eng-pak-odi-2',
+    id: 'eng-pak-odi-2',
     matchTitle: 'England vs Pakistan – 2nd ODI',
     battingTeam: 'Pakistan',
     bowlingTeam: 'England',
@@ -23,6 +118,50 @@ export const MOCK_LIVE_SCORES: (MatchScore & { matchId: string; matchTitle: stri
     overs: 45.2,
     currentRunRate: 6.33,
     requiredRunRate: 0,
+    batsmen: [
+      {
+        name: 'Babar Azam',
+        runs: 95n,
+        balls: 112n,
+        strikeRate: 84.8,
+        overs: 0,
+        runsConceded: 0n,
+        wickets: 0n,
+        economy: 0,
+      },
+      {
+        name: 'Shadab Khan',
+        runs: 34n,
+        balls: 28n,
+        strikeRate: 121.4,
+        overs: 0,
+        runsConceded: 0n,
+        wickets: 0n,
+        economy: 0,
+      },
+    ],
+    bowlers: [
+      {
+        name: 'Jofra Archer',
+        runs: 0n,
+        balls: 0n,
+        strikeRate: 0,
+        overs: 9.0,
+        runsConceded: 58n,
+        wickets: 3n,
+        economy: 6.44,
+      },
+      {
+        name: 'Mark Wood',
+        runs: 0n,
+        balls: 0n,
+        strikeRate: 0,
+        overs: 8.2,
+        runsConceded: 52n,
+        wickets: 2n,
+        economy: 6.24,
+      },
+    ],
   },
 ];
 
@@ -192,7 +331,7 @@ export const MOCK_NOTIFICATIONS: Notification[] = [
   },
 ];
 
-export const MOCK_PLAYERS: { id: string; profile: PlayerProfile }[] = [
+export const MOCK_PLAYERS: { id: string; profile: Player }[] = [
   {
     id: 'virat-kohli',
     profile: {
@@ -310,38 +449,10 @@ export const FANTASY_PLAYER_POOL = [
   { id: 'jasprit-bumrah', name: 'Jasprit Bumrah', role: 'BOWL', team: 'India', credits: 10.0, points: 234 },
   { id: 'pat-cummins', name: 'Pat Cummins', role: 'BOWL', team: 'Australia', credits: 9.5, points: 198 },
   { id: 'shaheen-afridi', name: 'Shaheen Afridi', role: 'BOWL', team: 'Pakistan', credits: 9.0, points: 187 },
-  { id: 'trent-boult', name: 'Trent Boult', role: 'BOWL', team: 'New Zealand', credits: 8.5, points: 156 },
-  { id: 'ben-stokes', name: 'Ben Stokes', role: 'AR', team: 'England', credits: 10.0, points: 223 },
-  { id: 'hardik-pandya', name: 'Hardik Pandya', role: 'AR', team: 'India', credits: 9.5, points: 201 },
-  { id: 'shakib-al-hasan', name: 'Shakib Al Hasan', role: 'AR', team: 'Bangladesh', credits: 9.0, points: 178 },
+  { id: 'ben-stokes', name: 'Ben Stokes', role: 'AR', team: 'England', credits: 10.0, points: 221 },
+  { id: 'hardik-pandya', name: 'Hardik Pandya', role: 'AR', team: 'India', credits: 9.5, points: 189 },
+  { id: 'mitchell-starc', name: 'Mitchell Starc', role: 'BOWL', team: 'Australia', credits: 9.0, points: 176 },
+  { id: 'trent-boult', name: 'Trent Boult', role: 'BOWL', team: 'New Zealand', credits: 8.5, points: 165 },
+  { id: 'quinton-de-kock-2', name: 'Quinton de Kock', role: 'WK', team: 'South Africa', credits: 9.0, points: 145 },
+  { id: 'shubman-gill', name: 'Shubman Gill', role: 'BAT', team: 'India', credits: 9.0, points: 167 },
 ];
-
-export function formatTimestamp(timestamp: bigint): string {
-  const ms = Number(timestamp / 1000000n);
-  const now = Date.now();
-  const diff = now - ms;
-  if (diff < 60000) return 'Just now';
-  if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
-  if (diff < 86400000) return `${Math.floor(diff / 3600000)}h ago`;
-  return new Date(ms).toLocaleDateString();
-}
-
-export function formatMatchDate(timestamp: bigint): string {
-  const ms = Number(timestamp / 1000000n);
-  return new Date(ms).toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
-export function getNotificationIcon(type: string): string {
-  switch (type) {
-    case 'wicket': return '🏏';
-    case 'milestone': return '⭐';
-    case 'match_start': return '🟢';
-    default: return '🔔';
-  }
-}
