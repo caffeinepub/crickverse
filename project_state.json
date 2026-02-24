@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "CrickVerse is a modern cricket-based mobile app featuring live match scores, match schedule, player profiles, team rankings, match highlights, fantasy team builder, cricket news, and push notifications. Built with Flutter/React Native frontend, Node.js/FastAPI backend, and Firebase/MongoDB database. Includes cricket-themed UI with dark/light mode, bottom navigation, and monetization via AdMob, premium subscription, and affiliate links.",
+  "architectural_notes": [
+    "Frontend: Flutter or React Native (cross-platform mobile)",
+    "Backend: Node.js or Python (FastAPI)",
+    "Database: Firebase or MongoDB",
+    "Live cricket API integration required for real-time data",
+    "UI: dark/light mode, cricket-themed colors (green, blue, stadium), bottom navigation bar (Home, Matches, Fantasy, News, Profile), smooth animations and loading skeletons"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Aerial view of a floodlit cricket stadium at night with green pitch and crowd atmosphere, wide cinematic aspect ratio (stadium-hero.dim_1440x600.png)\n- Minimalist cricket ball icon with red leather texture and white seam on transparent background (cricket-ball-icon.dim_128x128.png)\n- Minimalist cricket bat icon, flat design, dark green and cream colors on transparent background (cricket-bat-icon.dim_128x128.png)\n- CrickVerse app logo mark combining a cricket ball and angular 'V' letterform, on transparent background (crickverse-logo.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-a-live-match-scores-screen-that-displays-real-time-simulated-polled-score-updates-including-runs-wickets-overs-bowled-current-run-rate-and-required-run-rate-for-each-active-match-show-batting-and-bowling-figures-for-the-current-innings",
+      "title": "Implement a Live Match Scores screen that displays real-time (simulated/polled) score updates including runs, wickets, overs bowled, current run rate, and required run rate for each active match. Show batting and bowling figures for the current innings.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-match-schedule-screen-listing-upcoming-and-past-matches-filterable-by-format-t20-odi-test-each-match-entry-shows-teams-venue-date-time-and-match-status",
+      "title": "Implement a Match Schedule screen listing upcoming and past matches, filterable by format (T20, ODI, Test). Each match entry shows teams, venue, date/time, and match status.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-player-profile-pages-with-cricket-statistics-including-total-runs-wickets-taken-batting-average-strike-rate-economy-rate-and-icc-ranking-include-a-profile-photo-placeholder-player-name-nationality-and-playing-role",
+      "title": "Implement Player Profile pages with cricket statistics including total runs, wickets taken, batting average, strike rate, economy rate, and ICC ranking. Include a profile photo placeholder, player name, nationality, and playing role.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-team-rankings-screen-showing-icc-rankings-for-test-odi-and-t20i-formats-for-both-teams-and-players-batsmen-and-bowlers-rankings-should-display-rank-number-team-player-name-rating-and-points",
+      "title": "Implement a Team Rankings screen showing ICC rankings for Test, ODI, and T20I formats for both teams and players (batsmen and bowlers). Rankings should display rank number, team/player name, rating, and points.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-match-highlights-section-that-displays-video-highlight-cards-with-thumbnail-match-title-duration-and-a-description-of-key-moments-e-g-top-performances-turning-points-tapping-a-card-opens-a-video-player-or-links-to-the-highlight",
+      "title": "Implement a Match Highlights section that displays video highlight cards with thumbnail, match title, duration, and a description of key moments (e.g. top performances, turning points). Tapping a card opens a video player or links to the highlight.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-fantasy-team-builder-where-authenticated-users-can-select-up-to-11-players-to-form-their-playing-xi-assign-a-captain-and-vice-captain-and-track-fantasy-points-accumulated-based-on-simulated-match-performance-data",
+      "title": "Implement a Fantasy Team Builder where authenticated users can select up to 11 players to form their playing XI, assign a captain and vice-captain, and track fantasy points accumulated based on simulated match performance data.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-cricket-news-section-that-displays-a-feed-of-latest-cricket-news-articles-and-trending-stories-each-article-card-shows-headline-source-publication-time-and-thumbnail-tapping-opens-the-full-article-detail-view",
+      "title": "Implement a Cricket News section that displays a feed of latest cricket news articles and trending stories. Each article card shows headline, source, publication time, and thumbnail. Tapping opens the full article detail view.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-in-app-notification-banners-and-a-notifications-log-for-match-events-wicket-fallen-player-milestone-50-100-runs-5-wicket-haul-and-match-start-notifications-are-stored-in-the-backend-and-displayed-within-the-app-s-notification-inbox",
+      "title": "Implement in-app notification banners and a notifications log for match events: wicket fallen, player milestone (50, 100 runs, 5-wicket haul), and match start. Notifications are stored in the backend and displayed within the app's notification inbox.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-bottom-navigation-bar-with-five-tabs-home-matches-fantasy-news-and-profile-the-home-tab-shows-a-dashboard-with-live-match-summaries-top-news-and-rankings-highlights",
+      "title": "Implement a bottom navigation bar with five tabs: Home, Matches, Fantasy, News, and Profile. The Home tab shows a dashboard with live match summaries, top news, and rankings highlights.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-dark-mode-and-light-mode-support-with-a-toggle-in-the-profile-settings-screen-the-app-should-default-to-the-user-s-system-preference-and-persist-their-choice",
+      "title": "Implement dark mode and light mode support with a toggle in the Profile/Settings screen. The app should default to the user's system preference and persist their choice.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-loading-skeleton-screens-for-all-data-fetching-views-match-list-player-profiles-news-feed-rankings-and-smooth-entry-animations-for-cards-and-list-items",
+      "title": "Implement loading skeleton screens for all data-fetching views (match list, player profiles, news feed, rankings) and smooth entry animations for cards and list items.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-profile-screen-where-users-can-view-their-profile-display-name-avatar-manage-fantasy-teams-view-their-notification-preferences-and-access-app-settings-including-theme-toggle",
+      "title": "Implement a Profile screen where users can view their profile (display name, avatar), manage fantasy teams, view their notification preferences, and access app settings including theme toggle.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cricket-themed-visual-design-system-using-a-dark-green-deep-navy-blue-and-white-cream-color-palette-with-a-stadium-inspired-aesthetic-use-modern-typography-consistent-card-based-layouts-and-the-generated-stadium-background-image-as-a-hero-header-asset",
+      "title": "Apply a cricket-themed visual design system using a dark green, deep navy blue, and white/cream color palette with a stadium-inspired aesthetic. Use modern typography, consistent card-based layouts, and the generated stadium background image as a hero/header asset.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Live Match Scores – real-time runs, wickets, overs, strike rate, run rate",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Match Schedule – upcoming and past matches (T20, ODI, Test)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Player Profiles – stats like runs, wickets, average, strike rate, ranking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Team Rankings – ICC rankings for teams and players",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Match Highlights Section – video highlights and key moments",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Fantasy Team Builder – create playing XI and track performance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Cricket News Section – latest news and trending stories",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Push Notifications – alerts for wickets, milestones, match start",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Monetization – Google AdMob ads, premium subscription, affiliate links",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "CrickVerse",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

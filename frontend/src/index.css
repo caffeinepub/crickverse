@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Cricket-themed light mode */
+    --background: 0.97 0.008 95;
+    --foreground: 0.15 0.02 240;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.02 240;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.02 240;
+    --primary: 0.35 0.12 145;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.18 0.06 230;
+    --secondary-foreground: 0.98 0 0;
+    --muted: 0.93 0.01 95;
+    --muted-foreground: 0.5 0.02 240;
+    --accent: 0.75 0.18 55;
+    --accent-foreground: 0.15 0.02 240;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.01 240;
+    --input: 0.88 0.01 240;
+    --ring: 0.35 0.12 145;
+    --chart-1: 0.35 0.12 145;
+    --chart-2: 0.18 0.06 230;
+    --chart-3: 0.75 0.18 55;
+    --chart-4: 0.6 0.15 30;
+    --chart-5: 0.5 0.12 200;
+    --sidebar: 0.18 0.06 230;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.35 0.12 145;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.25 0.06 230;
+    --sidebar-accent-foreground: 0.98 0 0;
+    --sidebar-border: 0.3 0.06 230;
+    --sidebar-ring: 0.35 0.12 145;
+
+    /* Cricket custom tokens */
+    --cricket-green: oklch(0.35 0.12 145);
+    --cricket-green-light: oklch(0.45 0.14 145);
+    --cricket-green-dark: oklch(0.25 0.1 145);
+    --cricket-navy: oklch(0.18 0.06 230);
+    --cricket-navy-light: oklch(0.28 0.07 230);
+    --cricket-cream: oklch(0.97 0.025 85);
+    --cricket-gold: oklch(0.75 0.18 55);
+    --cricket-live: oklch(0.65 0.22 25);
+  }
+
+  .dark {
+    --background: 0.12 0.03 230;
+    --foreground: 0.95 0.01 85;
+    --card: 0.17 0.04 230;
+    --card-foreground: 0.95 0.01 85;
+    --popover: 0.2 0.04 230;
+    --popover-foreground: 0.95 0.01 85;
+    --primary: 0.55 0.16 145;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.25 0.06 230;
+    --secondary-foreground: 0.95 0.01 85;
+    --muted: 0.22 0.04 230;
+    --muted-foreground: 0.65 0.02 240;
+    --accent: 0.75 0.18 55;
+    --accent-foreground: 0.12 0.03 230;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.28 0.04 230;
+    --input: 0.28 0.04 230;
+    --ring: 0.55 0.16 145;
+    --chart-1: 0.55 0.16 145;
+    --chart-2: 0.45 0.1 230;
+    --chart-3: 0.75 0.18 55;
+    --chart-4: 0.65 0.18 30;
+    --chart-5: 0.55 0.14 200;
+    --sidebar: 0.15 0.04 230;
+    --sidebar-foreground: 0.95 0.01 85;
+    --sidebar-primary: 0.55 0.16 145;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.22 0.04 230;
+    --sidebar-accent-foreground: 0.95 0.01 85;
+    --sidebar-border: 0.25 0.04 230;
+    --sidebar-ring: 0.55 0.16 145;
+
+    --cricket-green: oklch(0.55 0.16 145);
+    --cricket-green-light: oklch(0.65 0.18 145);
+    --cricket-green-dark: oklch(0.4 0.12 145);
+    --cricket-navy: oklch(0.15 0.04 230);
+    --cricket-navy-light: oklch(0.25 0.06 230);
+    --cricket-cream: oklch(0.95 0.02 85);
+    --cricket-gold: oklch(0.75 0.18 55);
+    --cricket-live: oklch(0.65 0.22 25);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .cricket-gradient {
+    background: linear-gradient(135deg, var(--cricket-navy) 0%, var(--cricket-green-dark) 100%);
+  }
+
+  .cricket-card {
+    @apply bg-card rounded-xl shadow-sm border border-border;
+  }
+
+  .live-pulse {
+    animation: live-pulse 2s ease-in-out infinite;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 0.35s ease-out forwards;
+  }
+
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+  .stagger-5 { animation-delay: 0.25s; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(var(--muted)) 25%,
+    oklch(var(--border)) 50%,
+    oklch(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}

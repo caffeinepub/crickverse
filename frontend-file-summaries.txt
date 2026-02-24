@@ -1,0 +1,7 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that sets up TanStack Router with all routes (home, matches, fantasy, news, profile, player detail, highlight detail, news article detail), wraps the app in ThemeProvider from next-themes, and renders the Toaster component.",
+  "frontend/src/components/Layout.tsx": "Shared layout shell component with sticky header (logo + notification bell), scrollable main content area via Outlet, and fixed bottom navigation bar.",
+  "frontend/src/pages/PlayerProfile.tsx": "Player profile detail page that displays batting/bowling statistics, ICC ranking, role badge, and nationality using strict:false params to safely extract the playerId route parameter.",
+  "frontend/src/pages/HighlightDetail.tsx": "Match highlight detail page showing a video player placeholder with duration, match title, and description, using strict:false params to safely extract the id route parameter.",
+  "frontend/src/pages/NewsArticleDetail.tsx": "News article detail page displaying the full article with hero thumbnail, headline, source, timestamp, and content body, using strict:false params to safely extract the id route parameter."
+}
